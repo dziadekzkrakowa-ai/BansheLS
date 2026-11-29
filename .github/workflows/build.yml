@@ -14,8 +14,9 @@ jobs:
       - name: Uloz pliki
         run: |
           mkdir -p src/main/java/pl/banshels src/main/resources
-          mv BansheLS.java src/main/java/pl/banshels/
-          mv plugin.yml src/main/resources/
+          [ -f pom.xml ] || mv pom*.xml pom.xml
+          mv BansheLS*.java src/main/java/pl/banshels/BansheLS.java
+          mv plugin*.yml* src/main/resources/plugin.yml
       - run: mvn -B clean package
       - uses: actions/upload-artifact@v4
         with:
